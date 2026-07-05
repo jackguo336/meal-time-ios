@@ -1,0 +1,4 @@
+// Copy values from GoogleService-Info.plist after GCP setup.
+// Or add GoogleService-Info.plist to the target and leave these empty if using plist at runtime only.
+GOOGLE_CLIENT_ID = 1059837371467-a8gpumdt5to51huem0cin23l3iibd6jf.apps.googleusercontent.com
+GOOGLE_REVERSED_CLIENT_ID = com.googleusercontent.apps.1059837371467-a8gpumdt5to51huem0cin23l3iibd6jf
