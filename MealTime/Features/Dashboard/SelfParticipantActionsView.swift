@@ -28,7 +28,7 @@ struct SelfParticipantActionsView: View {
                     let isLate = participant?.isLate == true
 
                     actionRow(
-                        "Attending",
+                        String(localized: "Attending", comment: "RSVP action"),
                         style: .forStatus(.attending),
                         isSelected: !isLate && participant?.googleStatus == .accepted,
                         isLoading: pendingAction == .attending
@@ -41,7 +41,7 @@ struct SelfParticipantActionsView: View {
                         }
                     }
                     actionRow(
-                        "Not attending",
+                        String(localized: "Not attending", comment: "RSVP action"),
                         style: .forStatus(.notAttending),
                         isSelected: !isLate && participant?.googleStatus == .declined,
                         isLoading: pendingAction == .notAttending
@@ -54,7 +54,7 @@ struct SelfParticipantActionsView: View {
                         }
                     }
                     actionRow(
-                        "Late",
+                        String(localized: "Late", comment: "RSVP action"),
                         style: .forStatus(.late),
                         isSelected: isLate,
                         isLoading: pendingAction == .late

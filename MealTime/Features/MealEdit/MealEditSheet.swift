@@ -89,9 +89,9 @@ struct MealEditSheet: View {
         let dateStr = context.date.formatted(.dateTime.month().day())
         switch scope {
         case .thisOccurrenceOnly:
-            return "Only \(weekday) \(dateStr)"
+            return String(localized: "Only \(weekday) \(dateStr)", comment: "Meal edit scope")
         case .everyWeekOnWeekday:
-            return "Every \(weekday)"
+            return String(localized: "Every \(weekday)", comment: "Meal edit scope")
         }
     }
 

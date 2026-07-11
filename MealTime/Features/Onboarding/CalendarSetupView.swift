@@ -7,20 +7,34 @@ struct CalendarSetupView: View {
     @State private var mode: Mode = .join
     @State private var isLoading = false
     @State private var errorMessage: String?
-    @State private var newCalendarName = "MealTime"
+    @State private var newCalendarName: String
 
-    enum Mode: String, CaseIterable, Identifiable {
-        case join = "Join existing"
-        case create = "Create new"
+    enum Mode: CaseIterable, Identifiable {
+        case join
+        case create
 
-        var id: String { rawValue }
+        var id: Self { self }
+
+        var label: String {
+            switch self {
+            case .join:
+                String(localized: "Join existing", comment: "Calendar setup mode")
+            case .create:
+                String(localized: "Create new", comment: "Calendar setup mode")
+            }
+        }
+    }
+
+    init(onContinue: @escaping () -> Void) {
+        self.onContinue = onContinue
+        _newCalendarName = State(initialValue: String(localized: "MealTime", comment: "Default calendar name"))
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             Picker("Mode", selection: $mode) {
                 ForEach(Mode.allCases) { m in
-                    Text(m.rawValue).tag(m)
+                    Text(m.label).tag(m)
                 }
             }
             .pickerStyle(.segmented)

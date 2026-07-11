@@ -5,6 +5,7 @@ struct RootView: View {
 
     var body: some View {
         @Bindable var appModel = appModel
+        let language = appModel.settings.appLanguage
         ZStack {
             MealTimeTheme.background.ignoresSafeArea()
             Group {
@@ -16,8 +17,10 @@ struct RootView: View {
                     OnboardingView()
                 }
             }
+            .id(language.id)
         }
         .environment(appModel)
+        .environment(\.locale, language.resolvedLocale)
         .task {
             await appModel.bootstrap()
         }

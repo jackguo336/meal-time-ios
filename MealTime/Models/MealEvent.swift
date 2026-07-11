@@ -63,8 +63,10 @@ enum MealEditScope: String, CaseIterable, Identifiable {
 
     var label: String {
         switch self {
-        case .thisOccurrenceOnly: "This day only"
-        case .everyWeekOnWeekday: "Every week on this weekday"
+        case .thisOccurrenceOnly:
+            String(localized: "This day only", comment: "Meal edit scope")
+        case .everyWeekOnWeekday:
+            String(localized: "Every week on this weekday", comment: "Meal edit scope")
         }
     }
 }

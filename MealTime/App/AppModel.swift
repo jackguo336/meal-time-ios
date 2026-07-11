@@ -30,7 +30,7 @@ final class AppModel {
     func signIn() async {
         guard let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
               let root = scene.windows.first?.rootViewController else {
-            authError = "Unable to present sign-in."
+            authError = String(localized: "Unable to present sign-in.", comment: "Sign-in error")
             return
         }
         do {
@@ -64,7 +64,7 @@ final class AppModel {
 
     func selectCalendar(_ entry: CalendarListEntry) {
         settings.selectedCalendarId = entry.id
-        settings.selectedCalendarName = entry.summary ?? "Calendar"
+        settings.selectedCalendarName = entry.summary ?? String(localized: "Calendar", comment: "Fallback calendar name")
     }
 
     func createCalendar(named name: String) async throws {

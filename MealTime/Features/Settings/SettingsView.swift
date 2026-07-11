@@ -24,7 +24,7 @@ struct SettingsView: View {
                         NavigationLink {
                             CalendarSettingsView()
                         } label: {
-                            Text(appModel.settings.selectedCalendarName ?? "Choose calendar")
+                            Text(appModel.settings.selectedCalendarName ?? String(localized: "Choose calendar", comment: "Settings calendar picker"))
                         }
                         .mealTimeListSectionRow()
                     }
@@ -37,6 +37,16 @@ struct SettingsView: View {
                         } label: {
                             Text("Set up default meal times")
                         }
+                        .mealTimeListSectionRow()
+                    }
+
+                    MealTimeListSection(title: "Language") {
+                        Picker("Language", selection: Bindable(appModel.settings).appLanguage) {
+                            ForEach(AppLanguage.allCases) { language in
+                                Text(language.displayName).tag(language)
+                            }
+                        }
+                        .pickerStyle(.menu)
                         .mealTimeListSectionRow()
                     }
 

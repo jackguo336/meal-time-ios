@@ -7,6 +7,8 @@ struct NextMealHeaderView: View {
 
     private let primaryColor = Color.orange
 
+    private static let nowLabel = String(localized: "Now", comment: "Countdown when meal is starting")
+
     var body: some View {
         TimelineView(.periodic(from: .now, by: 60)) { context in
             VStack(spacing: 0) {
@@ -57,21 +59,24 @@ struct NextMealHeaderView: View {
                 .monospacedDigit()
                 .foregroundStyle(.primary)
 
-            Text(parts.period)
-                .font(.system(size: periodSize, weight: .semibold))
-                .foregroundStyle(.secondary)
-                .padding(.leading, 6)
-                .padding(.bottom, hourSize * 0.17)
+            if !parts.period.isEmpty {
+                Text(parts.period)
+                    .font(.system(size: periodSize, weight: .semibold))
+                    .foregroundStyle(.secondary)
+                    .padding(.leading, 6)
+                    .padding(.bottom, hourSize * 0.17)
+            }
         }
     }
 
     private func countdownView(relativeTo now: Date) -> some View {
         let countdown = countdownText(from: now)
+        let isNow = countdown == Self.nowLabel
 
         return HStack(spacing: 8) {
             Image(systemName: "timer")
                 .font(.subheadline)
-            Text(countdown == "Now" ? "Happening now" : "in \(countdown)")
+            Text(isNow ? String(localized: "Happening now", comment: "Meal countdown") : String(localized: "in \(countdown)", comment: "Meal countdown"))
                 .font(.body.weight(.medium))
                 .tracking(0.5)
         }
@@ -91,45 +96,56 @@ struct NextMealHeaderView: View {
     }
 
     private func badgeText(relativeTo now: Date) -> String {
-        let prefix: String
         let calendar = Calendar.current
+        let mealName = event.mealType.displayName
+        let text: String
         if calendar.isDateInToday(event.startTime) {
-            prefix = "Next"
+            text = String(localized: "Next \(mealName)", comment: "Upcoming meal badge")
         } else if calendar.isDateInTomorrow(event.startTime) {
-            prefix = "Tomorrow's"
+            text = String(localized: "Tomorrow's \(mealName)", comment: "Upcoming meal badge")
         } else {
-            prefix = "Upcoming"
+            text = String(localized: "Upcoming \(mealName)", comment: "Upcoming meal badge")
         }
-        return "\(prefix) \(event.mealType.displayName)".uppercased()
+        return text.uppercased()
     }
 
     private func timeComponents(from date: Date) -> (hour: String, minute: String, period: String) {
         let calendar = Calendar.current
-        let hour24 = calendar.component(.hour, from: date)
         let minute = calendar.component(.minute, from: date)
-        let hour12 = hour24 % 12 == 0 ? 12 : hour24 % 12
+        let uses12Hour = uses12HourClock
+
+        if uses12Hour {
+            let hour24 = calendar.component(.hour, from: date)
+            let hour12 = hour24 % 12 == 0 ? 12 : hour24 % 12
+            let periodFormatter = DateFormatter()
+            periodFormatter.locale = Locale.current
+            periodFormatter.setLocalizedDateFormatFromTemplate("a")
+            return (
+                hour: String(hour12),
+                minute: String(format: "%02d", minute),
+                period: periodFormatter.string(from: date)
+            )
+        }
+
+        let hour = calendar.component(.hour, from: date)
         return (
-            hour: String(hour12),
+            hour: String(hour),
             minute: String(format: "%02d", minute),
-            period: hour24 >= 12 ? "PM" : "AM"
+            period: ""
         )
+    }
+
+    private var uses12HourClock: Bool {
+        let format = DateFormatter.dateFormat(fromTemplate: "j", options: 0, locale: .current) ?? ""
+        return format.contains("a")
     }
 
     private func countdownText(from now: Date) -> String {
         let interval = event.startTime.timeIntervalSince(now)
-        if interval <= 0 { return "Now" }
+        if interval <= 0 { return Self.nowLabel }
 
-        let totalMinutes = Int(interval / 60)
-        let hours = totalMinutes / 60
-        let minutes = totalMinutes % 60
-
-        if hours > 0, minutes > 0 {
-            return "\(hours)h \(minutes)m"
-        }
-        if hours > 0 {
-            return "\(hours)h"
-        }
-        return "\(minutes)m"
+        let duration = Duration.seconds(interval)
+        return duration.formatted(.units(allowed: [.hours, .minutes], width: .abbreviated, maximumUnitCount: 2))
     }
 }
 

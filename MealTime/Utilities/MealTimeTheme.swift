@@ -75,7 +75,7 @@ extension View {
 }
 
 struct MealTimeListSection<Content: View>: View {
-    let title: String
+    let title: LocalizedStringKey
     @ViewBuilder var content: () -> Content
 
     var body: some View {

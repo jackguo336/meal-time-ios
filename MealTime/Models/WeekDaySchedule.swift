@@ -40,15 +40,15 @@ enum Weekday: Int, CaseIterable, Comparable, Hashable {
     }
 
     var shortName: String {
-        switch self {
-        case .sunday: "Sun"
-        case .monday: "Mon"
-        case .tuesday: "Tue"
-        case .wednesday: "Wed"
-        case .thursday: "Thu"
-        case .friday: "Fri"
-        case .saturday: "Sat"
-        }
+        var calendar = Calendar.current
+        var components = DateComponents()
+        components.weekday = rawValue
+        let date = calendar.nextDate(
+            after: Date(),
+            matching: components,
+            matchingPolicy: .nextTime
+        ) ?? Date()
+        return date.formatted(.dateTime.weekday(.abbreviated))
     }
 
     static func < (lhs: Weekday, rhs: Weekday) -> Bool {

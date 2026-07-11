@@ -1,0 +1,901 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    " · ": {},
+    "—": {
+      "comment": "Empty meal cell",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "—"
+          }
+        }
+      }
+    },
+    ":": {},
+    "%lld": {},
+    "About": {
+      "comment": "Settings section",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About"
+          }
+        }
+      }
+    },
+    "Account": {
+      "comment": "Settings section",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account"
+          }
+        }
+      }
+    },
+    "Add GoogleService-Info.plist — see Docs/GCP_SETUP.md": {
+      "comment": "Calendar API error",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add GoogleService-Info.plist — see Docs/GCP_SETUP.md"
+          }
+        }
+      }
+    },
+    "Add meal": {
+      "comment": "Schedule context menu",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add meal"
+          }
+        }
+      }
+    },
+    "Add meals on the Schedule tab.": {
+      "comment": "Dashboard empty state",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add meals on the Schedule tab."
+          }
+        }
+      }
+    },
+    "Apply to": {
+      "comment": "Meal edit section",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply to"
+          }
+        }
+      }
+    },
+    "Attending": {
+      "comment": "RSVP action\nRSVP status",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attending"
+          }
+        }
+      }
+    },
+    "Breakfast": {
+      "comment": "Meal type",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Breakfast"
+          }
+        }
+      }
+    },
+    "Bundle ID: com.jackg.MealTime": {
+      "comment": "Settings about",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bundle ID: com.jackg.MealTime"
+          }
+        }
+      }
+    },
+    "Calendar": {
+      "comment": "Fallback calendar name",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendar"
+          }
+        }
+      }
+    },
+    "Calendar API error (%lld): %@": {
+      "comment": "Calendar API error",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendar API error (%lld): %@"
+          }
+        }
+      }
+    },
+    "Calendar name": {
+      "comment": "Calendar creation field",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendar name"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "comment": "Sheet button",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "Choose calendar": {
+      "comment": "Settings calendar picker",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose calendar"
+          }
+        }
+      }
+    },
+    "Continue": {
+      "comment": "Onboarding button",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue"
+          }
+        }
+      }
+    },
+    "Create calendar": {
+      "comment": "Calendar creation button",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create calendar"
+          }
+        }
+      }
+    },
+    "Create new": {
+      "comment": "Calendar setup mode",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create new"
+          }
+        }
+      }
+    },
+    "Creates a weekly breakfast, lunch, and dinner for each day on your MealTime calendar. You can skip and configure later.": {
+      "comment": "Default meals setup description",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creates a weekly breakfast, lunch, and dinner for each day on your MealTime calendar. You can skip and configure later."
+          }
+        }
+      }
+    },
+    "Dashboard": {
+      "comment": "Tab title",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dashboard"
+          }
+        }
+      }
+    },
+    "Date": {
+      "comment": "Meal edit section",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date"
+          }
+        }
+      }
+    },
+    "Day": {
+      "comment": "Schedule grid column header",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day"
+          }
+        }
+      }
+    },
+    "Default meals": {
+      "comment": "Settings section",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Default meals"
+          }
+        }
+      }
+    },
+    "Dinner": {
+      "comment": "Meal type",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dinner"
+          }
+        }
+      }
+    },
+    "Done": {
+      "comment": "Date picker button",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "Edit %@": {
+      "comment": "Meal edit navigation title",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit %@"
+          }
+        }
+      }
+    },
+    "Error": {
+      "comment": "Alert title",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error"
+          }
+        }
+      }
+    },
+    "Every %@": {
+      "comment": "Meal edit scope",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every %@"
+          }
+        }
+      }
+    },
+    "Every week on this weekday": {
+      "comment": "Meal edit scope",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every week on this weekday"
+          }
+        }
+      }
+    },
+    "Google Cloud setup": {
+      "comment": "Settings link",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Cloud setup"
+          }
+        }
+      }
+    },
+    "Happening now": {
+      "comment": "Meal countdown",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Happening now"
+          }
+        }
+      }
+    },
+    "in %@": {
+      "comment": "Meal countdown",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in %@"
+          }
+        }
+      }
+    },
+    "Invalid response: %@": {
+      "comment": "Calendar API error",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid response: %@"
+          }
+        }
+      }
+    },
+    "Join existing": {
+      "comment": "Calendar setup mode",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Join existing"
+          }
+        }
+      }
+    },
+    "Jump to week": {
+      "comment": "Date picker label",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jump to week"
+          }
+        }
+      }
+    },
+    "Late": {
+      "comment": "RSVP action\nRSVP status",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Late"
+          }
+        }
+      }
+    },
+    "Loading…": {
+      "comment": "Dashboard loading",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading…"
+          }
+        }
+      }
+    },
+    "Lunch": {
+      "comment": "Meal type",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lunch"
+          }
+        }
+      }
+    },
+    "Meal time": {
+      "comment": "Meal edit date picker",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meal time"
+          }
+        }
+      }
+    },
+    "MealTime": {
+      "comment": "Default calendar name",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MealTime"
+          }
+        }
+      }
+    },
+    "MealTime calendar": {
+      "comment": "Settings section and navigation title",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MealTime calendar"
+          }
+        }
+      }
+    },
+    "Missing calendar data.": {
+      "comment": "Calendar API error",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Missing calendar data."
+          }
+        }
+      }
+    },
+    "Mode": {
+      "comment": "Calendar setup picker",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode"
+          }
+        }
+      }
+    },
+    "Next %@": {
+      "comment": "Upcoming meal badge",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next %@"
+          }
+        }
+      }
+    },
+    "No participants yet": {
+      "comment": "Participant list empty state",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No participants yet"
+          }
+        }
+      }
+    },
+    "No Response": {
+      "comment": "RSVP status",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Response"
+          }
+        }
+      }
+    },
+    "No upcoming meals": {
+      "comment": "Dashboard empty state",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No upcoming meals"
+          }
+        }
+      }
+    },
+    "Not attending": {
+      "comment": "RSVP action",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not attending"
+          }
+        }
+      }
+    },
+    "Not Attending": {
+      "comment": "RSVP status",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not Attending"
+          }
+        }
+      }
+    },
+    "Now": {
+      "comment": "Countdown when meal is starting",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now"
+          }
+        }
+      }
+    },
+    "OK": {
+      "comment": "Alert button",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "Only %@ %@": {
+      "comment": "Meal edit scope",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Only %1$@ %2$@"
+          }
+        }
+      }
+    },
+    "Only %1$@ %2$@": {
+      "comment": "Meal edit scope",
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only %1$@ %2$@"
+          }
+        }
+      }
+    },
+    "Participants": {
+      "comment": "Participant list header",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Participants"
+          }
+        }
+      }
+    },
+    "Requires GoogleService-Info.plist — see Docs/GCP_SETUP.md": {
+      "comment": "Onboarding footnote",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Requires GoogleService-Info.plist — see Docs/GCP_SETUP.md"
+          }
+        }
+      }
+    },
+    "Reset": {
+      "comment": "Meal edit confirmation button",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset"
+          }
+        }
+      }
+    },
+    "Reset to the recurring time for this weekday?": {
+      "comment": "Meal edit confirmation",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset to the recurring time for this weekday?"
+          }
+        }
+      }
+    },
+    "Reset to weekly time": {
+      "comment": "Meal edit button",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset to weekly time"
+          }
+        }
+      }
+    },
+    "Save": {
+      "comment": "Meal edit button",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        }
+      }
+    },
+    "Schedule": {
+      "comment": "Tab and navigation title",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schedule"
+          }
+        }
+      }
+    },
+    "Schedule meals with your household": {
+      "comment": "Onboarding tagline",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schedule meals with your household"
+          }
+        }
+      }
+    },
+    "Scope": {
+      "comment": "Meal edit picker",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scope"
+          }
+        }
+      }
+    },
+    "Select week": {
+      "comment": "Date picker navigation title",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select week"
+          }
+        }
+      }
+    },
+    "Set up default meal times": {
+      "comment": "Settings link and onboarding title",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set up default meal times"
+          }
+        }
+      }
+    },
+    "Set up meals": {
+      "comment": "Default meals setup button",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set up meals"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "comment": "Tab and navigation title",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        }
+      }
+    },
+    "Sign in required.": {
+      "comment": "Calendar API error",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in required."
+          }
+        }
+      }
+    },
+    "Sign in with Google": {
+      "comment": "Onboarding button",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in with Google"
+          }
+        }
+      }
+    },
+    "Sign out": {
+      "comment": "Settings account",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign out"
+          }
+        }
+      }
+    },
+    "Signed in": {
+      "comment": "Settings account",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signed in"
+          }
+        }
+      }
+    },
+    "Skip for now": {
+      "comment": "Default meals setup button",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip for now"
+          }
+        }
+      }
+    },
+    "This day only": {
+      "comment": "Meal edit scope",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This day only"
+          }
+        }
+      }
+    },
+    "This week": {
+      "comment": "Week navigation badge",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This week"
+          }
+        }
+      }
+    },
+    "Time": {
+      "comment": "Meal edit section",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time"
+          }
+        }
+      }
+    },
+    "Tomorrow's %@": {
+      "comment": "Upcoming meal badge",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tomorrow's %@"
+          }
+        }
+      }
+    },
+    "Unable to present sign-in.": {
+      "comment": "Sign-in error",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unable to present sign-in."
+          }
+        }
+      }
+    },
+    "Upcoming %@": {
+      "comment": "Upcoming meal badge",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upcoming %@"
+          }
+        }
+      }
+    },
+    "Your response": {
+      "comment": "RSVP section header",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your response"
+          }
+        }
+      }
+    },
+    "Language": {
+      "comment": "Settings section and picker label",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Language"
+          }
+        }
+      }
+    },
+    "System": {
+      "comment": "Language setting: follow device language",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System"
+          }
+        }
+      }
+    },
+    "English": {
+      "comment": "Language name",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "English"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -9,6 +9,7 @@ final class AppSettings {
         static let calendarName = "selectedCalendarName"
         static let onboardingComplete = "onboardingComplete"
         static let userEmail = "userEmail"
+        static let appLanguage = "appLanguage"
     }
 
     var selectedCalendarId: String? {
@@ -27,6 +28,13 @@ final class AppSettings {
         didSet { persistOptional(userEmail, forKey: Keys.userEmail) }
     }
 
+    var appLanguage: AppLanguage {
+        didSet {
+            UserDefaults.standard.set(appLanguage.rawValue, forKey: Keys.appLanguage)
+            appLanguage.applyPreferredLanguages()
+        }
+    }
+
     var hasSelectedCalendar: Bool {
         selectedCalendarId != nil
     }
@@ -37,6 +45,13 @@ final class AppSettings {
         selectedCalendarName = defaults.string(forKey: Keys.calendarName)
         isOnboardingComplete = defaults.bool(forKey: Keys.onboardingComplete)
         userEmail = defaults.string(forKey: Keys.userEmail)
+        if let raw = defaults.string(forKey: Keys.appLanguage),
+           let language = AppLanguage(rawValue: raw) {
+            appLanguage = language
+        } else {
+            appLanguage = .system
+        }
+        appLanguage.applyPreferredLanguages()
     }
 
     func clearSession() {
@@ -44,6 +59,7 @@ final class AppSettings {
         selectedCalendarName = nil
         isOnboardingComplete = false
         userEmail = nil
+        // Keep appLanguage across sign-out
     }
 
     private func persistOptional(_ value: String?, forKey key: String) {
