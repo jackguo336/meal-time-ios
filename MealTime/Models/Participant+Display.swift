@@ -1,4 +1,4 @@
-import Foundation
+import SwiftUI
 
 enum ParticipantDisplayStatus {
     case attending
@@ -6,16 +6,16 @@ enum ParticipantDisplayStatus {
     case late
     case noResponse
 
-    var localizedLabel: String {
+    var localizedLabel: LocalizedStringKey {
         switch self {
         case .attending:
-            String(localized: "Attending", comment: "RSVP status")
+            "Attending"
         case .notAttending:
-            String(localized: "Not Attending", comment: "RSVP status")
+            "Not Attending"
         case .late:
-            String(localized: "Late", comment: "RSVP status")
+            "Late"
         case .noResponse:
-            String(localized: "No Response", comment: "RSVP status")
+            "No Response"
         }
     }
 }

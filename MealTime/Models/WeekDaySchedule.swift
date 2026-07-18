@@ -40,6 +40,10 @@ enum Weekday: Int, CaseIterable, Comparable, Hashable {
     }
 
     var shortName: String {
+        shortName(locale: .app)
+    }
+
+    func shortName(locale: Locale) -> String {
         var calendar = Calendar.current
         var components = DateComponents()
         components.weekday = rawValue
@@ -48,7 +52,7 @@ enum Weekday: Int, CaseIterable, Comparable, Hashable {
             matching: components,
             matchingPolicy: .nextTime
         ) ?? Date()
-        return date.formatted(.dateTime.weekday(.abbreviated))
+        return date.formatted(.dateTime.weekday(.abbreviated).locale(locale))
     }
 
     static func < (lhs: Weekday, rhs: Weekday) -> Bool {

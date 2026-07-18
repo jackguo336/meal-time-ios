@@ -24,7 +24,7 @@ struct SettingsView: View {
                         NavigationLink {
                             CalendarSettingsView()
                         } label: {
-                            Text(appModel.settings.selectedCalendarName ?? String(localized: "Choose calendar", comment: "Settings calendar picker"))
+                            Text(appModel.settings.selectedCalendarName ?? String.appLocalized("Choose calendar"))
                         }
                         .mealTimeListSectionRow()
                     }

@@ -2,6 +2,7 @@ import SwiftUI
 
 struct MealEditSheet: View {
     @Environment(AppModel.self) private var appModel
+    @Environment(\.locale) private var locale
     let context: MealEditContext
     let onDismiss: () -> Void
 
@@ -58,7 +59,7 @@ struct MealEditSheet: View {
                     }
                 }
             }
-            .navigationTitle("Edit \(context.mealType.displayName)")
+            .navigationTitle(String.appLocalized("Edit \(context.mealType.displayName)"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -69,7 +70,7 @@ struct MealEditSheet: View {
                         Task { await save() }
                     }
                     .disabled(isSaving)
-                }   
+                }
             }
             .confirmationDialog(
                 "Reset to the recurring time for this weekday?",
@@ -85,13 +86,13 @@ struct MealEditSheet: View {
     }
 
     private func scopeLabel(_ scope: MealEditScope) -> String {
-        let weekday = Weekday.from(date: context.date).shortName
-        let dateStr = context.date.formatted(.dateTime.month().day())
+        let weekday = Weekday.from(date: context.date).shortName(locale: locale)
+        let dateStr = context.date.formatted(.dateTime.month().day().locale(locale))
         switch scope {
         case .thisOccurrenceOnly:
-            return String(localized: "Only \(weekday) \(dateStr)", comment: "Meal edit scope")
+            return String.appLocalized("Only \(weekday) \(dateStr)")
         case .everyWeekOnWeekday:
-            return String(localized: "Every \(weekday)", comment: "Meal edit scope")
+            return String.appLocalized("Every \(weekday)")
         }
     }
 

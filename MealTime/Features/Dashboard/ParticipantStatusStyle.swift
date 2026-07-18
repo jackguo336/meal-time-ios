@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct ParticipantStatusStyle {
-    let label: String
+    let label: LocalizedStringKey
     let iconName: String
     let textColor: Color
     let backgroundColor: Color

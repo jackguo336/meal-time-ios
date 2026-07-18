@@ -9,9 +9,9 @@ enum MealType: String, Codable, CaseIterable, Identifiable, Hashable {
 
     var displayName: String {
         switch self {
-        case .breakfast: String(localized: "Breakfast", comment: "Meal type")
-        case .lunch: String(localized: "Lunch", comment: "Meal type")
-        case .dinner: String(localized: "Dinner", comment: "Meal type")
+        case .breakfast: String.appLocalized("Breakfast")
+        case .lunch: String.appLocalized("Lunch")
+        case .dinner: String.appLocalized("Dinner")
         }
     }
 

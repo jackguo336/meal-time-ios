@@ -4,13 +4,19 @@ struct WeekNavigationBar: View {
     @Binding var weekStart: Date
     @Binding var showDatePicker: Bool
 
+    @Environment(\.locale) private var locale
+
     private var weekEnd: Date {
         Calendar.current.date(byAdding: .day, value: 6, to: weekStart) ?? weekStart
     }
 
     private var weekLabel: String {
-        let start = weekStart.formatted(.dateTime.month(.abbreviated).day())
-        let end = weekEnd.formatted(.dateTime.month(.abbreviated).day().year())
+        let start = weekStart.formatted(
+            .dateTime.month(.abbreviated).day().locale(locale)
+        )
+        let end = weekEnd.formatted(
+            .dateTime.month(.abbreviated).day().year().locale(locale)
+        )
         return "\(start) – \(end)"
     }
 

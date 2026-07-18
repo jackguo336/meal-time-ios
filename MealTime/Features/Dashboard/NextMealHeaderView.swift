@@ -3,11 +3,10 @@ import SwiftUI
 struct NextMealHeaderView: View {
     let event: MealEvent
 
+    @Environment(\.locale) private var locale
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     private let primaryColor = Color.orange
-
-    private static let nowLabel = String(localized: "Now", comment: "Countdown when meal is starting")
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 60)) { context in
@@ -71,14 +70,18 @@ struct NextMealHeaderView: View {
 
     private func countdownView(relativeTo now: Date) -> some View {
         let countdown = countdownText(from: now)
-        let isNow = countdown == Self.nowLabel
+        let isNow = countdown == String.appLocalized("Now")
 
         return HStack(spacing: 8) {
             Image(systemName: "timer")
                 .font(.subheadline)
-            Text(isNow ? String(localized: "Happening now", comment: "Meal countdown") : String(localized: "in \(countdown)", comment: "Meal countdown"))
-                .font(.body.weight(.medium))
-                .tracking(0.5)
+            Text(
+                isNow
+                    ? String.appLocalized("Happening now")
+                    : String.appLocalized("in \(countdown)")
+            )
+            .font(.body.weight(.medium))
+            .tracking(0.5)
         }
         .foregroundStyle(.secondary)
     }
@@ -100,13 +103,13 @@ struct NextMealHeaderView: View {
         let mealName = event.mealType.displayName
         let text: String
         if calendar.isDateInToday(event.startTime) {
-            text = String(localized: "Next \(mealName)", comment: "Upcoming meal badge")
+            text = String.appLocalized("Next \(mealName)")
         } else if calendar.isDateInTomorrow(event.startTime) {
-            text = String(localized: "Tomorrow's \(mealName)", comment: "Upcoming meal badge")
+            text = String.appLocalized("Tomorrow's \(mealName)")
         } else {
-            text = String(localized: "Upcoming \(mealName)", comment: "Upcoming meal badge")
+            text = String.appLocalized("Upcoming \(mealName)")
         }
-        return text.uppercased()
+        return text.uppercased(with: locale)
     }
 
     private func timeComponents(from date: Date) -> (hour: String, minute: String, period: String) {
@@ -118,7 +121,7 @@ struct NextMealHeaderView: View {
             let hour24 = calendar.component(.hour, from: date)
             let hour12 = hour24 % 12 == 0 ? 12 : hour24 % 12
             let periodFormatter = DateFormatter()
-            periodFormatter.locale = Locale.current
+            periodFormatter.locale = locale
             periodFormatter.setLocalizedDateFormatFromTemplate("a")
             return (
                 hour: String(hour12),
@@ -136,16 +139,19 @@ struct NextMealHeaderView: View {
     }
 
     private var uses12HourClock: Bool {
-        let format = DateFormatter.dateFormat(fromTemplate: "j", options: 0, locale: .current) ?? ""
+        let format = DateFormatter.dateFormat(fromTemplate: "j", options: 0, locale: locale) ?? ""
         return format.contains("a")
     }
 
     private func countdownText(from now: Date) -> String {
         let interval = event.startTime.timeIntervalSince(now)
-        if interval <= 0 { return Self.nowLabel }
+        if interval <= 0 { return String.appLocalized("Now") }
 
         let duration = Duration.seconds(interval)
-        return duration.formatted(.units(allowed: [.hours, .minutes], width: .abbreviated, maximumUnitCount: 2))
+        return duration.formatted(
+            .units(allowed: [.hours, .minutes], width: .abbreviated, maximumUnitCount: 2)
+            .locale(locale)
+        )
     }
 }
 

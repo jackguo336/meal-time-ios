@@ -18,16 +18,16 @@ struct CalendarSetupView: View {
         var label: String {
             switch self {
             case .join:
-                String(localized: "Join existing", comment: "Calendar setup mode")
+                String.appLocalized("Join existing")
             case .create:
-                String(localized: "Create new", comment: "Calendar setup mode")
+                String.appLocalized("Create new")
             }
         }
     }
 
     init(onContinue: @escaping () -> Void) {
         self.onContinue = onContinue
-        _newCalendarName = State(initialValue: String(localized: "MealTime", comment: "Default calendar name"))
+        _newCalendarName = State(initialValue: String.appLocalized("MealTime"))
     }
 
     var body: some View {

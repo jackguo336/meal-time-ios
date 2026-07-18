@@ -4,15 +4,19 @@ import Foundation
 enum AppLanguage: String, CaseIterable, Identifiable {
     case system
     case english = "en"
+    case simplifiedChinese = "zh-Hans"
 
     var id: String { rawValue }
 
+    /// Shown in the language picker. Language options use their own language; System stays app-localized.
     var displayName: String {
         switch self {
         case .system:
-            String(localized: "System", comment: "Language setting: follow device language")
+            String.appLocalized("System")
         case .english:
-            String(localized: "English", comment: "Language name")
+            "English"
+        case .simplifiedChinese:
+            "简体中文"
         }
     }
 
@@ -21,6 +25,16 @@ enum AppLanguage: String, CaseIterable, Identifiable {
         switch self {
         case .system: nil
         case .english: Locale(identifier: "en")
+        case .simplifiedChinese: Locale(identifier: "zh-Hans")
+        }
+    }
+
+    /// Matching `.lproj` folder name in the app bundle. `nil` means follow the device language.
+    var lprojName: String? {
+        switch self {
+        case .system: nil
+        case .english: "en"
+        case .simplifiedChinese: "zh-Hans"
         }
     }
 
@@ -36,6 +50,8 @@ enum AppLanguage: String, CaseIterable, Identifiable {
             defaults.removeObject(forKey: "AppleLanguages")
         case .english:
             defaults.set(["en"], forKey: "AppleLanguages")
+        case .simplifiedChinese:
+            defaults.set(["zh-Hans"], forKey: "AppleLanguages")
         }
     }
 }

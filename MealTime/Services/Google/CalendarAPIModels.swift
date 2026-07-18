@@ -105,15 +105,15 @@ enum CalendarAPIError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .unauthorized:
-            String(localized: "Sign in required.", comment: "Calendar API error")
+            String.appLocalized("Sign in required.")
         case .http(let status, let body):
-            String(localized: "Calendar API error (\(status)): \(body)", comment: "Calendar API error")
+            String.appLocalized("Calendar API error (\(status)): \(body)")
         case .decoding(let error):
-            String(localized: "Invalid response: \(error.localizedDescription)", comment: "Calendar API error")
+            String.appLocalized("Invalid response: \(error.localizedDescription)")
         case .missingData:
-            String(localized: "Missing calendar data.", comment: "Calendar API error")
+            String.appLocalized("Missing calendar data.")
         case .notConfigured:
-            String(localized: "Add GoogleService-Info.plist — see Docs/GCP_SETUP.md", comment: "Calendar API error")
+            String.appLocalized("Add GoogleService-Info.plist — see Docs/GCP_SETUP.md")
         }
     }
 }

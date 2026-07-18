@@ -155,11 +155,11 @@ struct WeekScheduleGridView: View {
 
     private func dayColumn(_ day: WeekDaySchedule, isToday: Bool) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(day.date.formatted(.dateTime.weekday(.wide)))
+            Text(day.date, format: .dateTime.weekday(.wide))
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(isToday ? MealTimeTheme.primary : .primary)
 
-            Text(day.date.formatted(.dateTime.month(.abbreviated).day()))
+            Text(day.date, format: .dateTime.month(.abbreviated).day())
                 .font(.caption)
                 .foregroundStyle(MealTimeTheme.mutedForeground)
         }

@@ -14,6 +14,25 @@ struct ParticipantDisplayTests {
         #expect(late.displayStatus == .late)
         #expect(awaiting.displayStatus == .noResponse)
     }
+
+    @Test func appLocalizedFollowsInAppLanguageWithoutRelaunch() {
+        let settings = AppSettings.shared
+        let previous = settings.appLanguage
+        defer {
+            settings.appLanguage = previous
+            previous.applyPreferredLanguages()
+        }
+
+        settings.appLanguage = .english
+        #expect(String.appLocalized("Attending") == "Attending")
+        #expect(String.appLocalized("Late") == "Late")
+
+        settings.appLanguage = .simplifiedChinese
+        #expect(String.appLocalized("Attending") == "参加")
+        #expect(String.appLocalized("Late") == "迟到")
+        #expect(String.appLocalized("Not Attending") == "不参加")
+        #expect(String.appLocalized("No Response") == "未回复")
+    }
 }
 
 struct ParticipantListBuilderTests {
