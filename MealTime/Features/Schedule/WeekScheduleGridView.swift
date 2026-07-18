@@ -5,6 +5,9 @@ struct WeekScheduleGridView: View {
     let onSelect: (MealEditContext) -> Void
     let onCreate: (Date, MealType) -> Void
 
+    @Environment(AppModel.self) private var appModel
+    @Environment(\.locale) private var locale
+
     @State private var scrollViewportWidth: CGFloat = 0
 
     private let dayColumnWidth: CGFloat = 108
@@ -199,16 +202,17 @@ struct WeekScheduleGridView: View {
     private func mealTimeLabel(for event: MealEvent) -> some View {
         let hasOverride = event.isModifiedException
         let weeklyTime = event.originalStartTime
+        let timeFormat = appModel.settings.timeFormat.dateTimeFormatStyle(locale: locale)
 
         VStack(alignment: .leading, spacing: 2) {
             if hasOverride, let weeklyTime {
-                Text(weeklyTime, format: .dateTime.hour().minute())
+                Text(weeklyTime, format: timeFormat)
                     .font(.caption)
                     .foregroundStyle(MealTimeTheme.mutedForeground)
                     .strikethrough()
             }
 
-            Text(event.startTime, format: .dateTime.hour().minute())
+            Text(event.startTime, format: timeFormat)
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(hasOverride ? MealTimeTheme.overrideText : .primary)
         }
@@ -236,4 +240,5 @@ private struct ScrollViewportWidthKey: PreferenceKey {
     )
     .padding()
     .mealTimeContentBackground()
+    .environment(AppModel.previewMainApp())
 }

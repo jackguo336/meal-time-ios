@@ -10,6 +10,7 @@ final class AppSettings {
         static let onboardingComplete = "onboardingComplete"
         static let userEmail = "userEmail"
         static let appLanguage = "appLanguage"
+        static let timeFormat = "timeFormat"
     }
 
     var selectedCalendarId: String? {
@@ -35,6 +36,15 @@ final class AppSettings {
         }
     }
 
+    var timeFormat: TimeFormat {
+        didSet { UserDefaults.standard.set(timeFormat.rawValue, forKey: Keys.timeFormat) }
+    }
+
+    /// Locale for the current language and clock preference.
+    var resolvedLocale: Locale {
+        timeFormat.applying(to: appLanguage.resolvedLocale)
+    }
+
     var hasSelectedCalendar: Bool {
         selectedCalendarId != nil
     }
@@ -51,6 +61,12 @@ final class AppSettings {
         } else {
             appLanguage = .system
         }
+        if let raw = defaults.string(forKey: Keys.timeFormat),
+           let format = TimeFormat(rawValue: raw) {
+            timeFormat = format
+        } else {
+            timeFormat = .system
+        }
         appLanguage.applyPreferredLanguages()
     }
 
@@ -59,7 +75,7 @@ final class AppSettings {
         selectedCalendarName = nil
         isOnboardingComplete = false
         userEmail = nil
-        // Keep appLanguage across sign-out
+        // Keep appLanguage and timeFormat across sign-out
     }
 
     private func persistOptional(_ value: String?, forKey key: String) {

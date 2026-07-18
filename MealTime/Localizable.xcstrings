@@ -1272,7 +1272,7 @@
       }
     },
     "System" : {
-      "comment" : "Language setting: follow device language",
+      "comment" : "Settings: follow device language or time format",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1284,6 +1284,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "系统"
+          }
+        }
+      }
+    },
+    "12-hour" : {
+      "comment" : "Time format setting",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "12-hour"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "12 小时制"
+          }
+        }
+      }
+    },
+    "24-hour" : {
+      "comment" : "Time format setting",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24-hour"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24 小时制"
+          }
+        }
+      }
+    },
+    "Time format" : {
+      "comment" : "Settings picker label",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time format"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "时间格式"
           }
         }
       }
@@ -1323,7 +1374,7 @@
       }
     },
     "Time" : {
-      "comment" : "Meal edit section",
+      "comment" : "Meal edit section\nSettings section",
       "localizations" : {
         "en" : {
           "stringUnit" : {

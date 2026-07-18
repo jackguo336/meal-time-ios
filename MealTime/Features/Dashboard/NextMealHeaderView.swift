@@ -3,6 +3,7 @@ import SwiftUI
 struct NextMealHeaderView: View {
     let event: MealEvent
 
+    @Environment(AppModel.self) private var appModel
     @Environment(\.locale) private var locale
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
@@ -115,7 +116,7 @@ struct NextMealHeaderView: View {
     private func timeComponents(from date: Date) -> (hour: String, minute: String, period: String) {
         let calendar = Calendar.current
         let minute = calendar.component(.minute, from: date)
-        let uses12Hour = uses12HourClock
+        let uses12Hour = appModel.settings.timeFormat.uses12HourClock(locale: locale)
 
         if uses12Hour {
             let hour24 = calendar.component(.hour, from: date)
@@ -132,15 +133,10 @@ struct NextMealHeaderView: View {
 
         let hour = calendar.component(.hour, from: date)
         return (
-            hour: String(hour),
+            hour: String(format: "%02d", hour),
             minute: String(format: "%02d", minute),
             period: ""
         )
-    }
-
-    private var uses12HourClock: Bool {
-        let format = DateFormatter.dateFormat(fromTemplate: "j", options: 0, locale: locale) ?? ""
-        return format.contains("a")
     }
 
     private func countdownText(from now: Date) -> String {
@@ -181,9 +177,11 @@ private struct PulsingColon: View {
         event: PreviewFixtures.meal(mealType: .lunch, startTime: start)
     )
     .padding()
+    .environment(AppModel.previewMainApp())
 }
 
 #Preview("Today") {
     NextMealHeaderView(event: PreviewFixtures.upcomingDinner)
         .padding()
+        .environment(AppModel.previewMainApp())
 }

@@ -1,9 +1,9 @@
 import Foundation
 
 extension Locale {
-    /// Locale for the user's in-app language preference (falls back to device).
+    /// Locale for the user's in-app language and time format preferences.
     static var app: Locale {
-        AppSettings.shared.appLanguage.resolvedLocale
+        AppSettings.shared.resolvedLocale
     }
 }
 

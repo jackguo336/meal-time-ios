@@ -14,6 +14,8 @@ struct RootView: View {
     var body: some View {
         @Bindable var appModel = appModel
         let language = appModel.settings.appLanguage
+        let timeFormat = appModel.settings.timeFormat
+        let locale = appModel.settings.resolvedLocale
         ZStack {
             MealTimeTheme.background.ignoresSafeArea()
             Group {
@@ -25,10 +27,11 @@ struct RootView: View {
                     OnboardingView()
                 }
             }
-            .id(language.id)
+            /// Remount when language or clock preference changes so pickers and formatted times refresh.
+            .id("\(language.id)-\(timeFormat.id)")
         }
         .environment(appModel)
-        .environment(\.locale, language.resolvedLocale)
+        .environment(\.locale, locale)
         .task {
             await appModel.bootstrap()
         }

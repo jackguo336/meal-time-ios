@@ -50,6 +50,16 @@ struct SettingsView: View {
                         .mealTimeListSectionRow()
                     }
 
+                    MealTimeListSection(title: "Time") {
+                        Picker("Time format", selection: Bindable(appModel.settings).timeFormat) {
+                            ForEach(TimeFormat.allCases) { format in
+                                Text(format.displayName).tag(format)
+                            }
+                        }
+                        .pickerStyle(.menu)
+                        .mealTimeListSectionRow()
+                    }
+
                     MealTimeListSection(title: "About") {
                         Link("Google Cloud setup", destination: URL(string: "https://developers.google.com/calendar/api/guides/overview")!)
                             .mealTimeListSectionRow()
